@@ -1,28 +1,7 @@
-# Tal Glantz — Portfolio Website
+# Tal Glantz — Portfolio
 
-A minimalist personal portfolio built with React, Vite, TypeScript, and Tailwind CSS.
+Personal portfolio website.
 
-## Tech Stack
+**Live:** [https://glanzt.github.io/TalWebsite](https://glanzt.github.io/TalWebsite)
 
-- **React 19** + **TypeScript**
-- **Vite** for development and production builds
-- **Tailwind CSS** with a custom glassmorphism design system
-- **Geist Mono** font
-
-## Development
-
-```bash
-npm install
-npm run dev
-```
-
-## Build
-
-```bash
-npm run build
-npm run preview
-```
-
-## Deployment
-
-Built files are output to `dist/` and can be deployed to any static hosting service (GitHub Pages, Vercel, Netlify, etc.).
+Built with React 19, TypeScript, Vite, and Tailwind CSS.
