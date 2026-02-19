@@ -15,7 +15,7 @@ function App() {
     { year: '2025-now', company: 'BETA', role: 'CPO & Business Development' },
     { year: '2024-25', company: 'Autobrains', role: 'VP Product' },
     { year: '2023-24', company: 'Autobrains', role: 'Sr. Director, Technical BizDev' },
-    { year: '2020-23', company: 'Autobrains', role: 'Head of ADAS L2/L2+ Product Line' },
+    { year: '2020-23', company: 'Autobrains', role: 'Head of ADAS Product Line & Object Detection Neural Networks Team' },
     { year: '2019-21', company: 'Autobrains', role: 'Director, Product Engineering & Delivery' },
     { year: '2015-19', company: 'Cortica', role: 'Product Engineer, Deep Learning Group' },
   ]
