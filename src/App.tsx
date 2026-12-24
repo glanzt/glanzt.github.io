@@ -244,6 +244,14 @@ function App() {
         </ul>
       </Section>
 
+      <Section title="products">
+        <ul>
+          {products.map((item) => (
+            <LinkItem key={item.name} {...item} />
+          ))}
+        </ul>
+      </Section>
+
       <Section title="talk">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-6 py-2 text-body">
           <span className="text-portfolio-body">
@@ -261,14 +269,6 @@ function App() {
             YouTube
           </a>
         </div>
-      </Section>
-
-      <Section title="products">
-        <ul>
-          {products.map((item) => (
-            <LinkItem key={item.name} {...item} />
-          ))}
-        </ul>
       </Section>
 
       <Section title="articles">
@@ -294,6 +294,25 @@ function App() {
             href="https://www.technion.ac.il/en/"
             description="B.Sc. in Data and Decision Sciences"
             meta="2011 – 2015"
+          />
+        </ul>
+      </Section>
+
+      <Section title="community">
+        <ul>
+          <LinkItem
+            name={
+              <>
+                New Spirit in Motzkin (
+                <bdi lang="he" className="font-sans whitespace-nowrap">
+                  רוח חדשה במוצקין
+                </bdi>
+                )
+              </>
+            }
+            href="https://www.linkedin.com/company/new-wind-motzkin"
+            description="co-founder and volunteer in a local civic movement"
+            meta="Kiryat Motzkin"
           />
         </ul>
       </Section>

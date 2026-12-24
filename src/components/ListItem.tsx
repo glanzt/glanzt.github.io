@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { ChevronRight } from 'lucide-react'
 
 export interface Role {
@@ -17,7 +17,7 @@ export interface Job {
 }
 
 interface LinkItemProps {
-  name: string
+  name: ReactNode
   href: string
   description: string
   meta: string
