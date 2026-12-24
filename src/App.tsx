@@ -95,8 +95,15 @@ const products = [
     meta: 'BETA',
   },
   {
+    name: 'NickChallenge',
+    href: 'https://nick.academy/product-nickchallenge-en',
+    description: "NickAcademy's school-wide learning week on any theme",
+    meta: 'BETA',
+    nested: true,
+  },
+  {
     name: 'Shortiez',
-    href: 'https://nick.academy/product-nickacademy-en',
+    href: 'https://www.shortiez.ai/',
     description: "turns a student's idea into a short narrated video",
     meta: 'BETA',
   },

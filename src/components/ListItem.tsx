@@ -20,6 +20,7 @@ interface LinkItemProps {
   href: string
   description: string
   meta: string
+  nested?: boolean
 }
 
 interface AchievementItemProps {
@@ -80,16 +81,19 @@ export function WorkItem({ company, href, title, period, roles }: Job) {
   )
 }
 
-export function LinkItem({ name, href, description, meta }: LinkItemProps) {
+export function LinkItem({ name, href, description, meta, nested = false }: LinkItemProps) {
   return (
-    <li className="flex flex-col sm:flex-row sm:justify-between sm:gap-6 py-2 text-body">
-      <span className="text-portfolio-body">
-        <a href={href} target="_blank" rel="noopener noreferrer" className="link">
-          {name}
-        </a>
-        , {description}
-      </span>
-      <span className="text-accent shrink-0">{meta}</span>
+    <li className={`flex gap-3 py-2 text-body ${nested ? 'sm:pl-6' : ''}`}>
+      {nested && <span className="text-accent shrink-0" aria-hidden>└</span>}
+      <div className="flex flex-1 min-w-0 flex-col sm:flex-row sm:justify-between sm:gap-6">
+        <span className="text-portfolio-body">
+          <a href={href} target="_blank" rel="noopener noreferrer" className="link">
+            {name}
+          </a>
+          , {description}
+        </span>
+        <span className="text-accent shrink-0">{meta}</span>
+      </div>
     </li>
   )
 }
