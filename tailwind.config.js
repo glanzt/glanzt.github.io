@@ -18,6 +18,7 @@ export default {
           body: '#3A3D40',
           accent: '#565B61',
           underline: '#96999B',
+          highlight: '#2563EB',
         },
       },
       fontSize: {

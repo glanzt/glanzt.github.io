@@ -45,4 +45,61 @@
   .text-body {
     @apply text-10;
   }
+
+  .select-box {
+    animation: select-box 1.5s backwards;
+  }
+
+  .select-cursor {
+    animation: select-cursor 1.5s backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .select-box,
+    .select-cursor {
+      animation: none;
+    }
+  }
+}
+
+/* The box and cursor share one timeline, so the cursor stays on the box's corner:
+   fade in, drag across the text, then ease into each element's own styles. */
+@keyframes select-box {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+  16% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  76% {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@keyframes select-cursor {
+  0% {
+    left: 0;
+    top: 0;
+    opacity: 0;
+    transform: translate(10px, -14px);
+  }
+  16% {
+    left: 0;
+    top: 0;
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  76% {
+    left: 100%;
+    top: 100%;
+    opacity: 1;
+    transform: none;
+  }
 }

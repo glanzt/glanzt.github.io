@@ -1,12 +1,19 @@
 import { Mail, Linkedin, Phone } from 'lucide-react'
 import profileImage from './assets/profile.png'
+import summitTalkImage from './assets/summit-talk.webp'
+import autobrainsIcon from './assets/companies/autobrains.png'
+import betaIcon from './assets/companies/beta.png'
+import corticaIcon from './assets/companies/cortica.png'
 import { Card } from './components/Card'
+import { Highlight } from './components/Highlight'
 import { Section } from './components/Section'
+import { Video } from './components/Video'
 import { WorkItem, LinkItem, AchievementItem, type Job } from './components/ListItem'
 
 const work: Job[] = [
   {
     company: 'Autobrains',
+    icon: autobrainsIcon,
     href: 'https://autobrains.ai/',
     title: 'VP Strategic Technology Partnerships',
     period: '2026 – Present',
@@ -21,6 +28,7 @@ const work: Job[] = [
   },
   {
     company: 'BETA',
+    icon: betaIcon,
     href: 'https://beta.builders/',
     title: 'VP Product & Development',
     period: '2025 – 2026',
@@ -35,6 +43,7 @@ const work: Job[] = [
   },
   {
     company: 'Autobrains',
+    icon: autobrainsIcon,
     href: 'https://autobrains.ai/',
     title: 'VP Product',
     period: '2019 – 2025',
@@ -67,6 +76,7 @@ const work: Job[] = [
   },
   {
     company: 'Cortica',
+    icon: corticaIcon,
     href: 'https://cortica.com/',
     title: 'Product Engineer, Deep Learning Group',
     period: '2015 – 2019',
@@ -176,9 +186,10 @@ function App() {
             <div className="space-y-4 text-portfolio-body text-body leading-relaxed">
               <p>
                 I'm a builder at heart. I've spent more than 10 years taking{' '}
-                <span className="text-portfolio-text font-medium">AI products</span> from concept to
-                market, and I still love writing code (vibe coding today) and hacking on side
-                projects.
+                <span className="whitespace-nowrap">
+                  <Highlight delay={0.8}>AI products from concept to market</Highlight>,
+                </span>{' '}
+                and I still love writing code (vibe coding today) and hacking on side projects.
               </p>
               <p>
                 I joined Autobrains as one of its first engineers when it spun out of Cortica, built
@@ -187,8 +198,13 @@ function App() {
                 products and wearables for kids.
               </p>
               <p>
-                Today I'm back at Autobrains, leading strategic technology partnerships with
-                automakers, Tier 1 suppliers and chipmakers across Europe and Asia.
+                <Highlight delay={10} keepCursor>
+                  Today I'm back at Autobrains, <br className="min-[850px]:hidden" />
+                  leading strategic technology
+                </Highlight>
+                <br />
+                partnerships with automakers, Tier 1 suppliers and chipmakers across Europe and Asia. I
+                still write code there, too.
               </p>
             </div>
           </div>
@@ -228,6 +244,23 @@ function App() {
             <WorkItem key={`${job.company}-${job.period}`} {...job} />
           ))}
         </ul>
+      </Section>
+
+      <Section title="talk">
+        <ul>
+          <LinkItem
+            name="Open Innovation Summit 2026"
+            href="https://youtu.be/QFPv8LUHYQ8"
+            description="sharing what we're building at Autobrains with Toyota teams"
+            meta="2026"
+          />
+        </ul>
+        <Video
+          youtubeId="QFPv8LUHYQ8"
+          title="Tal Glantz at Open Innovation Summit 2026"
+          poster={summitTalkImage}
+          duration="10 min"
+        />
       </Section>
 
       <Section title="products">

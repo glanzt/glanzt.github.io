@@ -9,6 +9,7 @@ export interface Role {
 
 export interface Job {
   company: string
+  icon: string
   href: string
   title: string
   period: string
@@ -27,14 +28,24 @@ interface AchievementItemProps {
   text: string
 }
 
-export function WorkItem({ company, href, title, period, roles }: Job) {
+export function WorkItem({ company, icon, href, title, period, roles }: Job) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
 
   return (
     <li>
-      <div className="flex items-baseline gap-3 text-body">
-        <a href={href} target="_blank" rel="noopener noreferrer" className="link shrink-0 w-24 sm:w-28">
+      <div className="flex items-baseline gap-2 sm:gap-3 text-body">
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link shrink-0 w-[6.25rem] sm:w-28 whitespace-nowrap"
+        >
+          <img
+            src={icon}
+            alt=""
+            className="inline-block w-3.5 h-3.5 mr-1.5 sm:w-4 sm:h-4 sm:mr-2 -mt-0.5"
+          />
           {company}
         </a>
         <button
