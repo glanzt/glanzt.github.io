@@ -1,13 +1,11 @@
-import { Mail, Linkedin, Phone } from 'lucide-react'
+import { Mail, Linkedin, Phone, Youtube } from 'lucide-react'
 import profileImage from './assets/profile.png'
-import summitTalkImage from './assets/summit-talk.webp'
 import autobrainsIcon from './assets/companies/autobrains.png'
 import betaIcon from './assets/companies/beta.png'
 import corticaIcon from './assets/companies/cortica.png'
 import { Card } from './components/Card'
 import { Highlight } from './components/Highlight'
 import { Section } from './components/Section'
-import { Video } from './components/Video'
 import { WorkItem, LinkItem, AchievementItem, type Job } from './components/ListItem'
 
 const work: Job[] = [
@@ -247,20 +245,22 @@ function App() {
       </Section>
 
       <Section title="talk">
-        <ul>
-          <LinkItem
-            name="Open Innovation Summit 2026"
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-6 py-2 text-body">
+          <span className="text-portfolio-body">
+            <span className="text-portfolio-text">Open Innovation Summit 2026</span>, presenting
+            Autobrains to Toyota teams
+          </span>
+          <a
             href="https://youtu.be/QFPv8LUHYQ8"
-            description="sharing what we're building at Autobrains with Toyota teams"
-            meta="2026"
-          />
-        </ul>
-        <Video
-          youtubeId="QFPv8LUHYQ8"
-          title="Tal Glantz at Open Innovation Summit 2026"
-          poster={summitTalkImage}
-          duration="10 min"
-        />
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch the talk on YouTube"
+            className="link shrink-0 self-start"
+          >
+            <Youtube size={14} aria-hidden className="inline-block mr-1.5 -mt-0.5" />
+            YouTube
+          </a>
+        </div>
       </Section>
 
       <Section title="products">
