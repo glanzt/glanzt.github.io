@@ -2,144 +2,273 @@ import { Mail, Linkedin, Phone } from 'lucide-react'
 import profileImage from './assets/profile.png'
 import { Card } from './components/Card'
 import { Section } from './components/Section'
-import { WorkItem, AchievementItem, SkillGroup } from './components/ListItem'
+import { WorkItem, LinkItem, AchievementItem, type Job } from './components/ListItem'
 
-interface WorkExperience {
-  year: string
-  company: string
-  role: string
-}
+const work: Job[] = [
+  {
+    company: 'Autobrains',
+    href: 'https://autobrains.ai/',
+    title: 'VP Strategic Technology Partnerships',
+    period: '2026 – Present',
+    roles: [
+      {
+        title: 'VP Strategic Technology Partnerships',
+        period: '2026 – Present',
+        summary:
+          'Primary contact for go-to-market and technology initiatives with automakers and Tier 1 suppliers. I negotiate engineering funding and per-vehicle software licenses.',
+      },
+    ],
+  },
+  {
+    company: 'BETA',
+    href: 'https://beta.builders/',
+    title: 'VP Product & Development',
+    period: '2025 – 2026',
+    roles: [
+      {
+        title: 'VP Product & Development',
+        period: '2025 – 2026',
+        summary:
+          'Ran product and development at an AI-native venture backed by Paramount and built with Nickelodeon. Took StoryGarden and Shortiez from concept to launch in eight months, and shifted go-to-market from B2C to B2B.',
+      },
+    ],
+  },
+  {
+    company: 'Autobrains',
+    href: 'https://autobrains.ai/',
+    title: 'VP Product',
+    period: '2019 – 2025',
+    roles: [
+      {
+        title: 'VP Product',
+        period: '2023 – 2025',
+        summary:
+          'Owned global product strategy and the execution roadmap for L2/L2+ ADAS and robotaxi programs.',
+      },
+      {
+        title: 'Senior Director, Technical Business Development & Partnerships',
+        period: '2023 – 2025',
+        summary:
+          'Led 10+ evaluations, pilots and vehicle integrations with automakers and Tier 1 suppliers in Europe and Asia, alongside the VP Product role.',
+      },
+      {
+        title: 'Head of ADAS L2/L2+ Product Line & AI Team Lead',
+        period: '2020 – 2023',
+        summary:
+          'Led 60+ people across AI research, embedded software, product engineering and delivery, including the deep learning team behind real-time object detection.',
+      },
+      {
+        title: 'Director of Product Engineering & Delivery',
+        period: '2019 – 2021',
+        summary:
+          'Built the product engineering and delivery team and grew it to 15+ engineers across three product lines.',
+      },
+    ],
+  },
+  {
+    company: 'Cortica',
+    href: 'https://cortica.com/',
+    title: 'Product Engineer, Deep Learning Group',
+    period: '2015 – 2019',
+    roles: [
+      {
+        title: 'Product Engineer, Deep Learning Group',
+        period: '2015 – 2019',
+        summary:
+          'Built software to evaluate computer vision models, and led a team of three to five engineers adapting deep learning models for use in vehicles.',
+      },
+    ],
+  },
+]
+
+const products = [
+  {
+    name: 'NickWatch',
+    href: 'https://www.nickwatch.com/',
+    description: "Nickelodeon's smartwatch for kids",
+    meta: 'BETA',
+  },
+  {
+    name: 'NickAcademy',
+    href: 'https://nick.academy/index-en',
+    description: 'game-based learning platform for schools',
+    meta: 'BETA',
+  },
+  {
+    name: 'Shortiez',
+    href: 'https://nick.academy/product-nickacademy-en',
+    description: "turns a student's idea into a short narrated video",
+    meta: 'BETA',
+  },
+  {
+    name: 'IllustratedStory',
+    href: 'https://illustrated-story.org/',
+    description: 'StoryGarden, where children express feelings through illustrated stories',
+    meta: 'BETA',
+  },
+  {
+    name: 'LittleKey',
+    href: 'https://www.littlekey.live/',
+    description: 'browser game for learning Hebrew letters and emotions',
+    meta: 'Independent',
+  },
+]
+
+const articles = [
+  {
+    name: 'Autobrains at Open Innovation Summit 2026',
+    href: 'https://www.linkedin.com/posts/autobrains-technologies_agenticai-autonomousdriving-automotiveai-activity-7515315600127078401-yJOI',
+    description: 'my talk on Agentic AI for driving, LinkedIn',
+    meta: '2026',
+  },
+  {
+    name: 'VinFast teams up with Autobrains on low-cost self-driving',
+    href: 'https://www.reuters.com/business/autos-transportation/vinfast-teams-up-with-autobrains-develop-low-cost-self-driving-tech-2026-01-26/',
+    description: 'Reuters',
+    meta: '2026',
+  },
+  {
+    name: 'Autobrains brings its Series C to $120M',
+    href: 'https://techcrunch.com/2022/03/10/autobrains-nabs-19m-bringing-its-series-c-to-120m-to-take-on-mobileye-in-autonomous-driving-tech/',
+    description: 'TechCrunch',
+    meta: '2022',
+  },
+  {
+    name: 'AutoBrains partners with Continental',
+    href: 'https://www.calcalistech.com/ctech/articles/0,7340,L-3911405,00.html',
+    description: 'CTech',
+    meta: '2021',
+  },
+  {
+    name: 'Cortica spins out its autonomous car venture',
+    href: 'https://www.timesofisrael.com/cortica-sets-up-autonomous-car-venture-with-investors-including-toyota-bmw/',
+    description: 'The Times of Israel',
+    meta: '2019',
+  },
+]
+
+const highlights = [
+  "Negotiated over $1M in engineering contracts with OEMs and Tier 1 suppliers as Autobrains' partnerships lead",
+  'Built a team of 15+ product engineers and later led 60+ people, including five engineering managers',
+  'Generated about $200K in B2B revenue in six months at BETA; NickWatch revenue rose 15% and U.S. returns fell 10%',
+  "Presented product demos and performance data to investors during Autobrains' $120M Series C",
+]
+
+const contactLink =
+  'flex items-center gap-2 text-accent hover:text-portfolio-text transition-colors text-xs sm:text-sm'
 
 function App() {
-  const workExperience: WorkExperience[] = [
-    { year: '2025-now', company: 'BETA', role: 'VP Product' },
-    { year: '2024-25', company: 'Autobrains', role: 'VP Product' },
-    { year: '2023-24', company: 'Autobrains', role: 'Sr. Director, Technical BizDev' },
-    { year: '2020-23', company: 'Autobrains', role: 'Head of ADAS Product Line & Object Detection Neural Networks Team' },
-    { year: '2019-21', company: 'Autobrains', role: 'Director, Product Engineering & Delivery' },
-    { year: '2015-19', company: 'Cortica', role: 'Product Engineer, Deep Learning Group' },
-  ]
-
-  const achievements = [
-    'Raised $120M in Series C funding by showcasing deep tech and product-market fit',
-    'Scaled Autobrains\' largest org (60+ engineers, researchers, and product leaders)',
-    'Delivered production-ready L2+ ADAS platform on low-cost SoC for leading OEMs',
-    'Led technical integration across 10+ OEM PoCs, accelerating deal flow',
-  ]
-
   return (
-    <div className="min-h-screen bg-portfolio-bg text-white font-mono p-4 sm:p-8 max-w-4xl mx-auto">
+    <main className="min-h-screen font-mono px-4 py-8 sm:p-12 max-w-4xl mx-auto">
 
-      {/* Header */}
-      <header className="mb-6 section-padding">
-        <p className="text-accent text-sm">tal glantz's personal website</p>
-      </header>
-
-      {/* Hero Card */}
+      {/* Intro */}
       <Card className="mb-16">
-        <div className="flex flex-col sm:flex-row justify-between gap-6">
+        <div className="flex flex-col-reverse sm:flex-row justify-between gap-6">
           <div className="max-w-xl">
-            <h1 className="text-2xl sm:text-3xl font-normal mb-4">Hello</h1>
-            <p className="text-gray-300 text-body leading-relaxed mb-4">
-              My name is <span className="text-white font-medium">Tal Glantz</span>, a product and
-              business executive with over 10 years of experience scaling{' '}
-              <span className="text-white">ADAS / AI technologies</span> from seed-stage to global
-              deployment.
-            </p>
-            <p className="text-gray-300 text-body leading-relaxed mb-4">
-              Progressed from founding team engineer to VP at Autobrains, helping grow the company
-              from early-stage startup to a globally recognized deep-tech player. Currently
-              serving as VP Product at{' '}
-              <a
-                href="#"
-                className="text-blue-400 hover:text-blue-300 underline underline-offset-2"
-              >
-                BETA
-              </a>{' '}
-              <span className="text-accent">(a Paramount-backed incubator)</span>, driving
-              product strategy and go-to-market for new EdTech ventures.
-            </p>
-            <p className="text-gray-300 text-body leading-relaxed">
-              At heart, I'm a builder — still love writing code, hacking on side projects,
-              and staying hands-on with the technology that powers the products I lead.
-            </p>
+            <h1 className="text-2xl sm:text-3xl font-normal mb-4">Tal Glantz</h1>
+            <div className="space-y-4 text-portfolio-body text-body leading-relaxed">
+              <p>
+                I'm a builder at heart. I've spent more than 10 years taking{' '}
+                <span className="text-portfolio-text font-medium">AI products</span> from concept to
+                market, and I still love writing code (vibe coding today) and hacking on side
+                projects.
+              </p>
+              <p>
+                I joined Autobrains as one of its first engineers when it spun out of Cortica, built
+                the product engineering team from scratch and grew into the VP Product role. I then
+                ran product and development at BETA, a Paramount-backed incubator, building learning
+                products and wearables for kids.
+              </p>
+              <p>
+                Today I'm back at Autobrains, leading strategic technology partnerships with
+                automakers, Tier 1 suppliers and chipmakers across Europe and Asia.
+              </p>
+            </div>
           </div>
 
-          <div className="shrink-0 self-start">
-            <img
-              src={profileImage}
-              alt="Tal Glantz"
-              className="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover border-2 border-portfolio-border shadow-lg"
-            />
-          </div>
+          <img
+            src={profileImage}
+            alt="Tal Glantz"
+            className="shrink-0 self-start w-24 h-24 sm:w-36 sm:h-36 rounded-full object-cover border border-portfolio-border"
+          />
         </div>
 
         {/* Contact row */}
         <div className="flex flex-wrap gap-4 sm:gap-6 mt-6 pt-4 border-t border-portfolio-border">
-          <a
-            href="mailto:glanzt@gmail.com"
-            className="flex items-center gap-2 text-accent hover:text-white transition-colors text-xs sm:text-sm"
-          >
-            <Mail size={14} />
+          <a href="mailto:glanzt@gmail.com" className={contactLink}>
+            <Mail size={14} aria-hidden />
             glanzt@gmail.com
           </a>
-          <a
-            href="tel:+972528280950"
-            className="flex items-center gap-2 text-accent hover:text-white transition-colors text-xs sm:text-sm"
-          >
-            <Phone size={14} />
+          <a href="tel:+972528280950" className={contactLink}>
+            <Phone size={14} aria-hidden />
             052-8280950
           </a>
           <a
-            href="https://linkedin.com/in/talgl"
+            href="https://www.linkedin.com/in/talgl/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-accent hover:text-white transition-colors text-xs sm:text-sm"
+            className={contactLink}
           >
-            <Linkedin size={14} />
+            <Linkedin size={14} aria-hidden />
             linkedin.com/in/talgl
           </a>
         </div>
       </Card>
 
-      {/* Work Experience */}
       <Section title="work">
-        {workExperience.map((item, i) => (
-          <WorkItem key={i} year={item.year} company={item.company} role={item.role} />
-        ))}
+        <ul>
+          {work.map((job) => (
+            <WorkItem key={`${job.company}-${job.period}`} {...job} />
+          ))}
+        </ul>
       </Section>
 
-      {/* Selected Achievements */}
-      <Section title="selected achievements">
-        {achievements.map((text, i) => (
-          <AchievementItem key={i} text={text} />
-        ))}
-        <div className="flex gap-3 py-1.5 text-body">
-          <span className="text-accent shrink-0">→</span>
-          <span className="text-gray-300">
-            Own product development of 3 EdTech products:{' '}
-            <a href="https://www.nickwatch.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">NickWatch</a>,{' '}
-            <a href="https://www.nickacademy.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">NickAcademy</a>,{' '}
-            <a href="https://illustrated-story.org/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">IllustratedStory</a>
-          </span>
-        </div>
+      <Section title="products">
+        <ul>
+          {products.map((item) => (
+            <LinkItem key={item.name} {...item} />
+          ))}
+        </ul>
       </Section>
 
-      {/* Education */}
+      <Section title="articles">
+        <ul>
+          {articles.map((item) => (
+            <LinkItem key={item.name} {...item} />
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="highlights">
+        <ul>
+          {highlights.map((text) => (
+            <AchievementItem key={text} text={text} />
+          ))}
+        </ul>
+      </Section>
+
       <Section title="education">
-        <div className="flex gap-6 sm:gap-10 py-2 text-body">
-          <span className="text-accent shrink-0 w-20 sm:w-24">2011-15</span>
-          <span className="text-gray-300">
-            B.Sc. Data & Decision Sciences <span className="text-accent">//</span> Technion, Israel Institute of Technology
-          </span>
-        </div>
+        <ul>
+          <LinkItem
+            name="Technion, Israel Institute of Technology"
+            href="https://www.technion.ac.il/en/"
+            description="B.Sc. in Data and Decision Sciences"
+            meta="2011 – 2015"
+          />
+        </ul>
       </Section>
 
-      {/* Skills & Other */}
-      <Section title="credentials">
-        <SkillGroup label="patent" value="US2024/0233398A1 — Motorcycle roll angle robust object detection" />
+      <Section title="patent">
+        <ul>
+          <LinkItem
+            name="Motorcycle roll angle robust object detection"
+            href="https://patents.google.com/patent/US12633131B2/en"
+            description="U.S. Patent 12,633,131, co-inventor"
+            meta="2026"
+          />
+        </ul>
       </Section>
-    </div>
+    </main>
   )
 }
 

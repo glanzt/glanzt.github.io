@@ -1,43 +1,104 @@
-interface WorkItemProps {
-  year: string
+import { useId, useState } from 'react'
+import { ChevronRight } from 'lucide-react'
+
+export interface Role {
+  title: string
+  period: string
+  summary: string
+}
+
+export interface Job {
   company: string
-  role: string
+  href: string
+  title: string
+  period: string
+  roles: Role[]
+}
+
+interface LinkItemProps {
+  name: string
+  href: string
+  description: string
+  meta: string
 }
 
 interface AchievementItemProps {
   text: string
 }
 
-interface SkillGroupProps {
-  label: string
-  value: string
+export function WorkItem({ company, href, title, period, roles }: Job) {
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
+
+  return (
+    <li>
+      <div className="flex items-baseline gap-3 text-body">
+        <a href={href} target="_blank" rel="noopener noreferrer" className="link shrink-0 w-24 sm:w-28">
+          {company}
+        </a>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={`${company}, ${title}, ${period}`}
+          onClick={() => setOpen(!open)}
+          className="group flex flex-1 min-w-0 flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 py-2 text-left cursor-pointer"
+        >
+          <span className="text-portfolio-body group-hover:text-portfolio-text transition-colors">
+            {title}
+            <ChevronRight
+              size={14}
+              aria-hidden
+              className={`inline-block ml-1.5 -mt-0.5 transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-90' : ''}`}
+            />
+          </span>
+          <span className="text-accent shrink-0">{period}</span>
+        </button>
+      </div>
+
+      <div
+        id={panelId}
+        inert={!open}
+        className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+      >
+        <ul className="overflow-hidden">
+          {roles.map((role) => (
+            <li key={role.title} className="flex gap-3 py-2 last:pb-5 text-body sm:pl-6">
+              <span className="text-accent shrink-0" aria-hidden>└</span>
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-6">
+                  <span className="text-portfolio-text">{role.title}</span>
+                  <span className="text-accent shrink-0">{role.period}</span>
+                </div>
+                <p className="mt-1 text-portfolio-body max-w-xl">{role.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  )
 }
 
-export function WorkItem({ year, company, role }: WorkItemProps) {
+export function LinkItem({ name, href, description, meta }: LinkItemProps) {
   return (
-    <div className="flex gap-6 sm:gap-10 py-2 text-body">
-      <span className="text-accent shrink-0 w-20 sm:w-24">{year}</span>
-      <span className="text-gray-300">
-        {company} <span className="text-accent">//</span> {role}
+    <li className="flex flex-col sm:flex-row sm:justify-between sm:gap-6 py-2 text-body">
+      <span className="text-portfolio-body">
+        <a href={href} target="_blank" rel="noopener noreferrer" className="link">
+          {name}
+        </a>
+        , {description}
       </span>
-    </div>
+      <span className="text-accent shrink-0">{meta}</span>
+    </li>
   )
 }
 
 export function AchievementItem({ text }: AchievementItemProps) {
   return (
-    <div className="flex gap-3 py-1.5 text-body">
-      <span className="text-accent shrink-0">→</span>
-      <span className="text-gray-300">{text}</span>
-    </div>
-  )
-}
-
-export function SkillGroup({ label, value }: SkillGroupProps) {
-  return (
-    <div className="flex gap-6 sm:gap-10 py-2 text-body">
-      <span className="text-accent shrink-0 w-28 sm:w-36">{label}</span>
-      <span className="text-gray-300">{value}</span>
-    </div>
+    <li className="flex gap-3 py-1.5 text-body">
+      <span className="text-accent shrink-0" aria-hidden>→</span>
+      <span className="text-portfolio-body">{text}</span>
+    </li>
   )
 }

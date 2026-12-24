@@ -11,10 +11,13 @@ export default {
       },
       colors: {
         portfolio: {
-          bg: '#1a1a1a',
-          card: '#3C3C3C',
-          border: '#383A3C',
-          accent: '#8E979F',
+          bg: '#DDDAD3',
+          card: '#E8E6E0',
+          border: '#C8C5BC',
+          text: '#1A1A1A',
+          body: '#3A3D40',
+          accent: '#565B61',
+          underline: '#96999B',
         },
       },
       fontSize: {

@@ -8,43 +8,38 @@
   font-family: 'Geist Mono', monospace;
   line-height: 1.5;
   font-weight: 400;
-  color-scheme: dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #1a1a1a;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Geist Mono', monospace;
-  background-color: #1a1a1a;
-  color: #ffffff;
-  min-height: 100vh;
+@layer base {
+  body {
+    @apply bg-portfolio-bg text-portfolio-text font-mono min-h-screen;
+  }
 }
 
 @layer components {
   .glass-card {
-    @apply bg-portfolio-card bg-opacity-40 rounded-xl backdrop-blur-sm shadow-lg border border-portfolio-border;
+    @apply bg-portfolio-card rounded-xl shadow-sm border border-portfolio-border;
   }
 
   .glass-card-hover {
-    @apply glass-card hover:bg-opacity-50 transition-all;
+    @apply glass-card hover:shadow-md transition-all;
   }
 
   .text-accent {
-    color: #8E979F;
+    @apply text-portfolio-accent;
+  }
+
+  .link {
+    @apply text-portfolio-text underline decoration-portfolio-underline underline-offset-4 hover:decoration-portfolio-text transition-colors;
   }
 
   .section-padding {
-    @apply px-6 sm:px-12;
+    @apply px-2 sm:px-12;
   }
 
   .text-body {
