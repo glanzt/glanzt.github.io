@@ -271,14 +271,6 @@ function App() {
         </div>
       </Section>
 
-      <Section title="articles">
-        <ul>
-          {articles.map((item) => (
-            <LinkItem key={item.name} {...item} />
-          ))}
-        </ul>
-      </Section>
-
       <Section title="highlights">
         <ul>
           {highlights.map((text) => (
@@ -295,6 +287,14 @@ function App() {
             description="B.Sc. in Data and Decision Sciences"
             meta="2011 – 2015"
           />
+        </ul>
+      </Section>
+
+      <Section title="articles">
+        <ul>
+          {articles.map((item) => (
+            <LinkItem key={item.name} {...item} />
+          ))}
         </ul>
       </Section>
 
